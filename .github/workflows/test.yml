@@ -1,0 +1,22 @@
+name: Test formula
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tap this checkout
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/ondrik"
+          ln -s "$GITHUB_WORKSPACE" "$(brew --repository)/Library/Taps/ondrik/homebrew-line"
+      - name: Install from source
+        run: brew install --build-from-source ondrik/line/imquisitor-line
+      - name: Test
+        run: brew test ondrik/line/imquisitor-line
+      - name: Audit
+        run: brew audit --strict ondrik/line/imquisitor-line
