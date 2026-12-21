@@ -2,8 +2,8 @@ class ImquisitorLine < Formula
   desc "Unofficial local LINE web client for IMquisitor"
   homepage "https://github.com/ondrik/imquisitor-line"
   url "https://github.com/ondrik/imquisitor-line.git",
-      tag:      "v0.1.13",
-      revision: "96ad8af4cd5eb2cf253aad4ad5a2557649f336ef"
+      tag:      "v0.1.14",
+      revision: "5ce274da0c1ed72746236404a44c3389746ab503"
   license "MIT"
   head "https://github.com/ondrik/imquisitor-line.git", branch: "master"
 
